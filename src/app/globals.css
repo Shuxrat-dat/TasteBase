@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 40% 98%;
+    --foreground: 24 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 10% 10%;
+    --primary: 22 89% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 24% 94%;
+    --secondary-foreground: 24 10% 20%;
+    --muted: 30 24% 94%;
+    --muted-foreground: 25 8% 44%;
+    --accent: 28 40% 92%;
+    --accent-foreground: 24 10% 15%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 16% 88%;
+    --input: 30 16% 84%;
+    --ring: 22 89% 52%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 24 14% 5%;
+    --foreground: 30 15% 93%;
+    --card: 24 12% 8%;
+    --card-foreground: 30 15% 93%;
+    --popover: 24 12% 8%;
+    --popover-foreground: 30 15% 93%;
+    --primary: 22 92% 56%;
+    --primary-foreground: 24 10% 6%;
+    --secondary: 24 9% 13%;
+    --secondary-foreground: 30 12% 85%;
+    --muted: 24 9% 13%;
+    --muted-foreground: 30 8% 58%;
+    --accent: 24 10% 16%;
+    --accent-foreground: 30 12% 88%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 24 9% 16%;
+    --input: 24 9% 19%;
+    --ring: 22 92% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  ::selection {
+    @apply bg-primary/20;
+  }
+}
+
+@layer utilities {
+  /* frosted-glass surface used for the header, auth cards and feature cards */
+  .glass {
+    @apply border border-black/5 bg-white/60 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/50;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 bg-clip-text text-transparent;
+  }
+}

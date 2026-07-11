@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String   @map("password_hash")
+  avatarUrl    String?  @map("avatar_url")
+  bio          String?
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  recipes   Recipe[]
+  favorites Favorite[]
+
+  @@map("users")
+}
+
+enum Category {
+  BREAKFAST
+  SOUPS
+  SALADS
+  MAINS
+  BAKING
+  DESSERTS
+  DRINKS
+  SNACKS
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+model Recipe {
+  id          String     @id @default(cuid())
+  title       String
+  description String
+  imageUrl    String?    @map("image_url")
+  category    Category
+  difficulty  Difficulty @default(EASY)
+  cookingTime Int        @map("cooking_time") // minutes
+  servings    Int        @default(2)
+  ingredients String[]
+  steps       String[]
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+
+  authorId String @map("author_id")
+  author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  favorites Favorite[]
+
+  @@index([category])
+  @@index([authorId])
+  @@index([createdAt])
+  @@map("recipes")
+}
+
+model Favorite {
+  userId    String   @map("user_id")
+  recipeId  String   @map("recipe_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipe Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@id([userId, recipeId])
+  @@map("favorites")
+}
