@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { IBM_Plex_Sans, Literata } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
@@ -8,20 +8,21 @@ import { AppProviders } from "@/providers";
 
 import "./globals.css";
 
-const inter = Inter({
+const plex = IBM_Plex_Sans({
   subsets: ["latin", "cyrillic"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plex",
 });
 
-const manrope = Manrope({
+const literata = Literata({
   subsets: ["latin", "cyrillic"],
-  variable: "--font-manrope",
+  variable: "--font-literata",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: `${APP_NAME} — ваша кулинарная книга`,
-    template: `%s — ${APP_NAME}`,
+    default: `${APP_NAME} — рецепты`,
+    template: `%s · ${APP_NAME}`,
   },
   description: APP_DESCRIPTION,
 };
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ru" suppressHydrationWarning>
-      <body className={`${inter.variable} ${manrope.variable} font-sans`}>
+      <body className={`${plex.variable} ${literata.variable} font-sans`}>
         <AppProviders>
           {children}
           <Toaster richColors position="bottom-right" />

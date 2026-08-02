@@ -1,9 +1,5 @@
 import type { NextAuthConfig } from "next-auth";
 
-/**
- * Edge-compatible part of the auth config.
- * Used by the middleware, so it must not import Prisma or bcrypt.
- */
 export const authConfig = {
   pages: {
     signIn: "/login",

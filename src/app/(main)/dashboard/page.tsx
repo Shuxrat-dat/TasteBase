@@ -1,4 +1,4 @@
-import { BookOpenText, Heart, Plus, Sparkles } from "lucide-react";
+import { BookOpenText, Heart, Plus, Bookmark } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -12,7 +12,7 @@ import { getUserRecipes } from "@/services/recipe.service";
 import { getDashboardStats } from "@/services/user.service";
 
 export const metadata: Metadata = {
-  title: "Личный кабинет",
+  title: "Моя книга",
 };
 
 export default async function DashboardPage() {
@@ -31,12 +31,10 @@ export default async function DashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight">
-            Привет{firstName ? `, ${firstName}` : ""}!
+          <h1 className="font-display text-2xl font-semibold tracking-tight">
+            {firstName ? `${firstName}, ваша книга` : "Ваша книга"}
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Вот что происходит с вашими рецептами
-          </p>
+          <p className="mt-1 text-sm text-muted-foreground">Рецепты и статистика</p>
         </div>
         <Button asChild>
           <Link href="/dashboard/recipes/new">
@@ -47,17 +45,17 @@ export default async function DashboardPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard icon={BookOpenText} label="Опубликовано рецептов" value={stats.recipesCount} />
-        <StatCard icon={Sparkles} label="Ваши рецепты сохранили" value={stats.favoritesReceived} />
-        <StatCard icon={Heart} label="У вас в избранном" value={stats.favoritesGiven} />
+        <StatCard icon={BookOpenText} label="Опубликовано" value={stats.recipesCount} />
+        <StatCard icon={Bookmark} label="Сохранили ваши рецепты" value={stats.favoritesReceived} />
+        <StatCard icon={Heart} label="В избранном" value={stats.favoritesGiven} />
       </div>
 
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-semibold">Последние рецепты</h2>
+          <h2 className="font-display text-lg font-semibold">Недавние</h2>
           {recipes.length > 3 && (
             <Button variant="link" size="sm" asChild>
-              <Link href="/dashboard/recipes">Показать все</Link>
+              <Link href="/dashboard/recipes">Все рецепты</Link>
             </Button>
           )}
         </div>
@@ -68,7 +66,7 @@ export default async function DashboardPage() {
           <EmptyState
             icon={BookOpenText}
             title="Пока пусто"
-            description="Опубликуйте первый рецепт — это займёт пару минут"
+            description="Добавьте первый рецепт — с фото, ингредиентами и шагами"
             action={
               <Button asChild>
                 <Link href="/dashboard/recipes/new">Создать рецепт</Link>

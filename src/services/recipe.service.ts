@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import type { Paginated, RecipeDetails, RecipeListItem } from "@/types";
 
 const listInclude = {
-  author: { select: { id: true, name: true, avatarUrl: true } },
+  author: { select: { id: true, name: true, avatarUrl: true, bio: true } },
   _count: { select: { favorites: true } },
 } satisfies Prisma.RecipeInclude;
 
@@ -104,6 +104,21 @@ export async function getPopularRecipes(limit = 3): Promise<RecipeListItem[]> {
   return rows.map(toListItem);
 }
 
+export async function getRelatedRecipes(
+  recipeId: string,
+  category: Recipe["category"],
+  limit = 3
+): Promise<RecipeListItem[]> {
+  const rows = await prisma.recipe.findMany({
+    where: { category, id: { not: recipeId } },
+    orderBy: { createdAt: "desc" },
+    include: listInclude,
+    take: limit,
+  });
+
+  return rows.map(toListItem);
+}
+
 export function createRecipe(authorId: string, data: RecipeFormValues): Promise<Recipe> {
   return prisma.recipe.create({
     data: { ...data, imageUrl: data.imageUrl ?? null, authorId },
@@ -118,7 +133,6 @@ export function deleteRecipe(id: string) {
   return prisma.recipe.delete({ where: { id } });
 }
 
-/** Lightweight ownership lookup used by mutation routes. */
 export function findRecipeOwner(id: string) {
   return prisma.recipe.findUnique({
     where: { id },

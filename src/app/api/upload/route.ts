@@ -6,7 +6,6 @@ import { ALLOWED_IMAGE_TYPES, MAX_UPLOAD_SIZE } from "@/constants";
 import { handleRouteError, jsonError, unauthorized } from "@/lib/api-helpers";
 import { auth } from "@/lib/auth";
 
-// NOTE: files are stored locally for simplicity; swap this for S3/UploadThing in production
 const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
 
 export async function POST(request: NextRequest) {

@@ -8,6 +8,7 @@ export interface RecipeAuthor {
   id: string;
   name: string;
   avatarUrl: string | null;
+  bio?: string | null;
 }
 
 export interface RecipeListItem {

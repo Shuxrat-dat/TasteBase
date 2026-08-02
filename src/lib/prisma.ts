@@ -1,6 +1,5 @@
 import { PrismaClient } from "@prisma/client";
 
-// Prevent multiple client instances during hot reload in development
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
 export const prisma =

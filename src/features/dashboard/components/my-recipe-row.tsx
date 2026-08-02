@@ -1,4 +1,4 @@
-import { ChefHat, Heart, Pencil } from "lucide-react";
+import { Heart, Pencil } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -12,8 +12,8 @@ import { DeleteRecipeButton } from "./delete-recipe-button";
 
 export function MyRecipeRow({ recipe }: { recipe: RecipeListItem }) {
   return (
-    <div className="flex items-center gap-4 rounded-xl border bg-card p-3 transition-shadow hover:shadow-md">
-      <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-muted">
+    <div className="flex items-center gap-4 rounded-lg border bg-card p-3">
+      <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-md bg-muted">
         {recipe.imageUrl ? (
           <Image
             src={recipe.imageUrl}
@@ -23,8 +23,8 @@ export function MyRecipeRow({ recipe }: { recipe: RecipeListItem }) {
             className="object-cover"
           />
         ) : (
-          <div className="flex h-full items-center justify-center">
-            <ChefHat className="h-5 w-5 text-muted-foreground/40" />
+          <div className="flex h-full items-center justify-center text-[10px] text-muted-foreground">
+            Нет фото
           </div>
         )}
       </div>

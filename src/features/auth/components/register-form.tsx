@@ -36,7 +36,6 @@ export function RegisterForm() {
       return;
     }
 
-    // sign the user in right away so they land in the dashboard
     await signIn("credentials", {
       email: values.email,
       password: values.password,

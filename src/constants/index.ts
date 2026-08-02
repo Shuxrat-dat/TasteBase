@@ -1,6 +1,6 @@
 export const APP_NAME = "Tastebase";
 export const APP_DESCRIPTION =
-  "Личная кулинарная книга: публикуйте рецепты, находите новые идеи и собирайте коллекцию любимых блюд.";
+  "Кулинарная книга онлайн: свои рецепты, поиск по каталогу и избранное.";
 
 export const RECIPES_PER_PAGE = 9;
 
@@ -8,7 +8,7 @@ export const CATEGORY_LABELS = {
   BREAKFAST: "Завтраки",
   SOUPS: "Супы",
   SALADS: "Салаты",
-  MAINS: "Основные блюда",
+  MAINS: "Основные",
   BAKING: "Выпечка",
   DESSERTS: "Десерты",
   DRINKS: "Напитки",
@@ -26,10 +26,21 @@ export const SORT_OPTIONS = [
   { value: "popular", label: "По популярности" },
 ] as const;
 
-export const MAX_UPLOAD_SIZE = 4 * 1024 * 1024; // 4 MB
+export const MAX_UPLOAD_SIZE = 4 * 1024 * 1024;
 
 export const ALLOWED_IMAGE_TYPES: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
   "image/webp": "webp",
 };
+
+export const CATEGORY_ORDER = [
+  "BREAKFAST",
+  "SOUPS",
+  "SALADS",
+  "MAINS",
+  "BAKING",
+  "DESSERTS",
+  "DRINKS",
+  "SNACKS",
+] as const;

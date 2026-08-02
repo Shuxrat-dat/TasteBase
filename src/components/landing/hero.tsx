@@ -1,54 +1,49 @@
-import { ArrowRight, Sparkles } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
-import { FadeIn } from "@/components/shared/fade-in";
 import { Button } from "@/components/ui/button";
+import { APP_NAME } from "@/constants";
+
+const HERO_IMAGE =
+  "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=2000&q=80";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      {/* background gradient blobs */}
-      <div
-        aria-hidden
-        className="absolute -top-40 left-1/2 h-[480px] w-[480px] -translate-x-[80%] rounded-full bg-orange-400/25 blur-3xl dark:bg-orange-500/15"
+    <section className="relative isolate min-h-[78vh] overflow-hidden text-white">
+      <Image
+        src={HERO_IMAGE}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center"
       />
-      <div
-        aria-hidden
-        className="absolute -top-20 left-1/2 h-[400px] w-[400px] translate-x-[10%] rounded-full bg-rose-400/20 blur-3xl dark:bg-rose-500/10"
-      />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/55 to-ink/35" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,transparent_0%,rgba(0,0,0,0.35)_100%)]" />
 
-      <div className="container relative flex flex-col items-center py-24 text-center sm:py-32">
-        <FadeIn>
-          <div className="glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm">
-            <Sparkles className="h-4 w-4 text-primary" />
-            Открытая кулинарная книга
-          </div>
-        </FadeIn>
-
-        <FadeIn delay={0.1}>
-          <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
-            Готовьте то, что <span className="text-gradient">любите</span>
-          </h1>
-        </FadeIn>
-
-        <FadeIn delay={0.2}>
-          <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-            Публикуйте свои рецепты, находите новые идеи и собирайте коллекцию блюд, к которым
-            хочется возвращаться.
-          </p>
-        </FadeIn>
-
-        <FadeIn delay={0.3} className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <Button size="lg" asChild>
-            <Link href="/recipes">
-              Смотреть рецепты
-              <ArrowRight />
-            </Link>
+      <div className="container relative flex min-h-[78vh] flex-col justify-end pb-14 pt-28 sm:pb-20">
+        <p className="animate-fade-up font-display text-5xl font-semibold tracking-tight sm:text-7xl">
+          {APP_NAME}
+        </p>
+        <h1 className="animate-fade-up mt-4 max-w-xl text-xl font-medium leading-snug text-white/95 sm:text-2xl [animation-delay:80ms]">
+          Рецепты, которые готовят дома — и записывают, чтобы не забыть
+        </h1>
+        <p className="animate-fade-up mt-3 max-w-md text-sm leading-relaxed text-white/70 sm:text-base [animation-delay:140ms]">
+          Публикуйте свои блюда, листайте каталог и собирайте избранное в одном месте.
+        </p>
+        <div className="animate-fade-up mt-8 flex flex-wrap gap-3 [animation-delay:200ms]">
+          <Button size="lg" asChild className="bg-primary hover:bg-primary/90">
+            <Link href="/recipes">К рецептам</Link>
           </Button>
-          <Button size="lg" variant="outline" asChild>
-            <Link href="/register">Начать бесплатно</Link>
+          <Button
+            size="lg"
+            variant="outline"
+            asChild
+            className="border-white/40 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+          >
+            <Link href="/register">Завести книгу</Link>
           </Button>
-        </FadeIn>
+        </div>
       </div>
     </section>
   );

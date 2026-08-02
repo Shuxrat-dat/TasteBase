@@ -11,7 +11,7 @@ const badgeVariants = cva(
         default: "border-transparent bg-primary text-primary-foreground",
         secondary: "border-transparent bg-secondary text-secondary-foreground",
         outline: "text-foreground",
-        glass: "glass text-foreground",
+        soft: "border-transparent bg-background/90 text-foreground shadow-sm backdrop-blur-sm",
       },
     },
     defaultVariants: {

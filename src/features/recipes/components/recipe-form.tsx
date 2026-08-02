@@ -24,7 +24,6 @@ import { recipeFormSchema } from "../schemas";
 import { DynamicListField } from "./dynamic-list-field";
 import { ImageUpload } from "./image-upload";
 
-// useFieldArray works with object arrays, so the form wraps each line in { value }
 const listItem = (message: string) =>
   z.array(z.object({ value: z.string().trim().min(1, message) }));
 

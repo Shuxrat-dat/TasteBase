@@ -17,7 +17,6 @@ export function SearchInput({ initialValue = "", onSearch }: SearchInputProps) {
   const skipFirstRun = useRef(true);
 
   useEffect(() => {
-    // don't fire on mount — the URL already reflects the initial value
     if (skipFirstRun.current) {
       skipFirstRun.current = false;
       return;

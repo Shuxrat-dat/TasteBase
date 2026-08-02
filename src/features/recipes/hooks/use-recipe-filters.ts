@@ -7,10 +7,6 @@ import type { Category, Difficulty, RecipeFilters, SortOption } from "@/types";
 
 const DEFAULTS: RecipeFilters = { page: 1, sort: "newest" };
 
-/**
- * Keeps catalog filters in the URL so filtered views are shareable
- * and survive a page refresh.
- */
 export function useRecipeFilters() {
   const router = useRouter();
   const pathname = usePathname();
@@ -29,7 +25,6 @@ export function useRecipeFilters() {
 
   const apply = useCallback(
     (patch: Partial<RecipeFilters>) => {
-      // any filter change resets pagination, explicit page change keeps the rest
       const next = { ...filters, ...patch, page: patch.page ?? 1 };
       const params = new URLSearchParams();
 

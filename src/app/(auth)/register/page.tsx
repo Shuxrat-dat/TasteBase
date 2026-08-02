@@ -12,9 +12,7 @@ export default function RegisterPage() {
     <>
       <div className="mb-6 space-y-1">
         <h1 className="font-display text-xl font-semibold">Создать аккаунт</h1>
-        <p className="text-sm text-muted-foreground">
-          Бесплатно и займёт меньше минуты
-        </p>
+        <p className="text-sm text-muted-foreground">Чтобы публиковать рецепты и сохранять избранное</p>
       </div>
 
       <RegisterForm />

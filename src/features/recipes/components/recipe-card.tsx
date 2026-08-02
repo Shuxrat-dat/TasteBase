@@ -1,4 +1,4 @@
-import { ChefHat, Clock } from "lucide-react";
+import { Clock } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -14,7 +14,7 @@ export function RecipeCard({ recipe }: { recipe: RecipeListItem }) {
   return (
     <Link
       href={`/recipes/${recipe.id}`}
-      className="group relative flex flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+      className="group relative flex flex-col overflow-hidden rounded-lg border bg-card transition-shadow hover:shadow-md"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         {recipe.imageUrl ? (
@@ -23,15 +23,15 @@ export function RecipeCard({ recipe }: { recipe: RecipeListItem }) {
             alt={recipe.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="flex h-full items-center justify-center">
-            <ChefHat className="h-10 w-10 text-muted-foreground/40" />
+          <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
+            Без фото
           </div>
         )}
 
-        <Badge variant="glass" className="absolute left-3 top-3">
+        <Badge variant="soft" className="absolute left-3 top-3">
           {CATEGORY_LABELS[recipe.category]}
         </Badge>
 
@@ -44,7 +44,7 @@ export function RecipeCard({ recipe }: { recipe: RecipeListItem }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="font-display font-semibold leading-snug transition-colors group-hover:text-primary">
+        <h3 className="font-display text-lg font-semibold leading-snug tracking-tight group-hover:text-primary">
           {recipe.title}
         </h3>
         <p className="line-clamp-2 text-sm text-muted-foreground">{recipe.description}</p>

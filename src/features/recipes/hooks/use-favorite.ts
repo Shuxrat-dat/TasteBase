@@ -17,10 +17,10 @@ export function useFavorite(recipeId: string, initial: FavoriteState) {
   const queryClient = useQueryClient();
   const [state, setState] = useState(initial);
 
-  // keep local state in sync when fresh data arrives from the server
   useEffect(() => {
     setState(initial);
-  }, [initial.favorited, initial.count]); // eslint-disable-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initial.favorited, initial.count]);
 
   const flip = (current: FavoriteState): FavoriteState => ({
     favorited: !current.favorited,
@@ -35,7 +35,7 @@ export function useFavorite(recipeId: string, initial: FavoriteState) {
       queryClient.invalidateQueries({ queryKey: ["recipes"] });
     },
     onError: (error) => {
-      setState(flip); // rollback the optimistic update
+      setState(flip);
 
       if (error instanceof ApiError && error.status === 401) {
         toast("Войдите, чтобы сохранять рецепты", {

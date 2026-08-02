@@ -1,4 +1,4 @@
-import { ChefHat, Clock, Pencil, UsersRound } from "lucide-react";
+import { Clock, Pencil, UsersRound } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,8 +10,9 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { CATEGORY_LABELS, DIFFICULTY_LABELS } from "@/constants";
 import { FavoriteButton } from "@/features/recipes/components/favorite-button";
+import { RecipeGrid } from "@/features/recipes/components/recipe-grid";
 import { auth } from "@/lib/auth";
-import { getRecipeById } from "@/services/recipe.service";
+import { getRecipeById, getRelatedRecipes } from "@/services/recipe.service";
 import { formatCookingTime, formatDate } from "@/utils/format";
 
 type PageProps = { params: Promise<{ id: string }> };
@@ -32,11 +33,12 @@ export default async function RecipePage({ params }: PageProps) {
   const recipe = await getRecipeById(id, session?.user.id);
   if (!recipe) notFound();
 
+  const related = await getRelatedRecipes(recipe.id, recipe.category).catch(() => []);
   const isOwner = session?.user.id === recipe.author.id;
 
   return (
     <article className="container max-w-4xl py-10">
-      <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-muted shadow-lg">
+      <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-muted">
         {recipe.imageUrl ? (
           <Image
             src={recipe.imageUrl}
@@ -47,14 +49,14 @@ export default async function RecipePage({ params }: PageProps) {
             className="object-cover"
           />
         ) : (
-          <div className="flex h-full items-center justify-center">
-            <ChefHat className="h-16 w-16 text-muted-foreground/40" />
+          <div className="flex h-full items-center justify-center text-muted-foreground">
+            Без фото
           </div>
         )}
 
         <div className="absolute left-4 top-4 flex gap-2">
-          <Badge variant="glass">{CATEGORY_LABELS[recipe.category]}</Badge>
-          <Badge variant="glass">{DIFFICULTY_LABELS[recipe.difficulty]}</Badge>
+          <Badge variant="soft">{CATEGORY_LABELS[recipe.category]}</Badge>
+          <Badge variant="soft">{DIFFICULTY_LABELS[recipe.difficulty]}</Badge>
         </div>
 
         <FavoriteButton
@@ -67,7 +69,7 @@ export default async function RecipePage({ params }: PageProps) {
 
       <div className="mt-8 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             {recipe.title}
           </h1>
           <p className="mt-3 max-w-2xl text-muted-foreground">{recipe.description}</p>
@@ -98,12 +100,12 @@ export default async function RecipePage({ params }: PageProps) {
       <Separator className="my-8" />
 
       <div className="grid gap-10 md:grid-cols-[280px_1fr]">
-        <aside>
+        <aside className="rounded-lg border bg-secondary/40 p-5">
           <h2 className="font-display text-lg font-semibold">Ингредиенты</h2>
           <ul className="mt-4 space-y-2.5">
             {recipe.ingredients.map((ingredient) => (
-              <li key={ingredient} className="flex items-start gap-2 text-sm">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+              <li key={ingredient} className="flex items-start gap-2.5 text-sm leading-relaxed">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                 {ingredient}
               </li>
             ))}
@@ -112,10 +114,10 @@ export default async function RecipePage({ params }: PageProps) {
 
         <section>
           <h2 className="font-display text-lg font-semibold">Приготовление</h2>
-          <ol className="mt-4 space-y-6">
+          <ol className="mt-4 space-y-5">
             {recipe.steps.map((step, index) => (
               <li key={index} className="flex gap-4">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-semibold text-primary-foreground">
                   {index + 1}
                 </span>
                 <p className="pt-0.5 text-sm leading-relaxed">{step}</p>
@@ -134,9 +136,24 @@ export default async function RecipePage({ params }: PageProps) {
         </Avatar>
         <div>
           <p className="text-sm font-medium">{recipe.author.name}</p>
-          <p className="text-xs text-muted-foreground">Автор рецепта</p>
+          {recipe.author.bio ? (
+            <p className="line-clamp-1 text-xs text-muted-foreground">{recipe.author.bio}</p>
+          ) : (
+            <p className="text-xs text-muted-foreground">Автор рецепта</p>
+          )}
         </div>
       </div>
+
+      {related.length > 0 && (
+        <section className="mt-14">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
+            Ещё из раздела «{CATEGORY_LABELS[recipe.category]}»
+          </h2>
+          <div className="mt-6">
+            <RecipeGrid recipes={related} />
+          </div>
+        </section>
+      )}
     </article>
   );
 }
